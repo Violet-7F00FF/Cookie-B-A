@@ -14,7 +14,7 @@
    편집 패널 + 공용 동작 스타일 (두 디자인이 같이 써요)
    PNG에는 패널이 찍히지 않아요
    ========================================================= */
-.wrap{display:grid;grid-template-columns:1fr 330px;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1fr 344px;min-height:100vh}
 .wrap>.panel{order:2;border-right:0;border-left:1.5px solid #e4e5f2}
 .viewer{padding:28px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
 .stage{width:max-content;transform-origin:top left;flex:none}
@@ -229,6 +229,75 @@
 /* 되돌리기 버튼 */
 .dock .btn.ic{flex:0 0 40px;padding:10px 0;font-size:16px}
 
+
+/* ===== 패널 v2 : 탭 + 컴팩트 ===== */
+.panel{padding:0 18px;background:#fbfbfe}
+.panel .ph{position:sticky;top:0;z-index:6;margin:0 -18px;padding:18px 18px 0;background:#fbfbfe;border-bottom:1px solid #ebecf5}
+.panel .pt{display:flex;align-items:center;gap:8px}
+.panel .qhelp{margin-left:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid #e1e2ee;background:#fff;color:#8a8daa;font:700 12px "Pretendard",sans-serif;cursor:pointer}
+.panel .qhelp.on,.panel .qhelp:hover{border-color:var(--p-accent);color:var(--p-accent)}
+.panel .lead{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:var(--p-soft);color:#6a6d8c;font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 10px;border:0;background:none;cursor:pointer;
+  font:700 12px "Pretendard",sans-serif;color:#9a9cb8;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tabs button i{font-style:normal;font-size:17px;filter:grayscale(1);opacity:.55;transition:.15s}
+.tabs button:hover{color:#4e5170}
+.tabs button.on{color:var(--p-accent);border-bottom-color:var(--p-accent)}
+.tabs button.on i{filter:none;opacity:1}
+.tabs em{position:absolute;top:4px;right:calc(50% - 18px);width:7px;height:7px;border-radius:50%;background:#ff5a7a;box-shadow:0 0 0 2px #fbfbfe}
+.pane{padding:12px 0 18px;display:flex;flex-direction:column;gap:10px}
+.pane[hidden]{display:none !important}
+.panel .grp{padding:14px;border:1px solid #ebecf5;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(30,30,80,.03)}
+.panel .grp:last-child{border:1px solid #ebecf5}
+.panel .grp h4{cursor:default;margin:0;font-size:13px;min-height:24px}
+.panel .grp h4::before{display:none}
+.panel .grp h4 small{font:500 11px "Pretendard",sans-serif;color:#a3a6c0;margin-left:auto}
+.panel .grp .gb{padding-top:11px}
+.panel .grp.ln{padding:10px 14px}
+.panel .tip{font-size:11.5px;color:#7d80a0;line-height:1.55;padding:9px 11px;border-radius:10px;background:var(--p-soft)}
+.panel .tip b{color:var(--p-accent)}
+.panel .lnk{margin-left:auto;border:0;background:none;font:600 11.5px "Pretendard",sans-serif;color:#9a9cb8;cursor:pointer;padding:2px 4px;border-radius:6px}
+.panel .lnk:hover{color:var(--p-accent);background:var(--p-soft)}
+/* − n + */
+.stp{margin-left:auto;display:flex;align-items:center;border:1.5px solid #e4e5f2;border-radius:9px;overflow:hidden;background:#fff}
+.stp button{width:30px;height:28px;border:0;background:none;font:600 16px "Pretendard",sans-serif;color:#4e5170;cursor:pointer;line-height:1}
+.stp button:hover:not(:disabled){background:var(--p-soft);color:var(--p-accent)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp b{min-width:40px;text-align:center;font:700 12px "Pretendard",sans-serif;color:var(--p-accent);border-left:1px solid #eceef6;border-right:1px solid #eceef6;line-height:28px}
+/* 세그먼트 */
+.panel .seg{display:flex;gap:0;padding:3px;border-radius:10px;background:#f1f2f8}
+.panel .seg .btn{flex:1;padding:6px 4px;border:0;border-radius:8px;background:none;font-size:12px;color:#7d80a0}
+.panel .seg .btn:hover{color:#181a33}
+.panel .seg .btn.on{background:#fff;color:var(--p-accent);box-shadow:0 1px 3px rgba(30,30,80,.12)}
+/* 공통 버튼 조금 작게 */
+.panel .btn{padding:8px 8px;border-radius:9px;font-size:12.5px}
+.panel .btn.wide{display:block;width:100%;margin-top:8px;padding:10px}
+.panel .sub-card{margin-top:10px;padding:10px 12px 12px;border-radius:11px;background:#f7f7fc}
+.panel .sub-card .sl{margin-top:4px}
+.panel .sub{margin:10px 0 6px}
+.panel .hint{font-size:11px;margin-top:7px}
+.fltgrid .btn{flex:0 0 auto !important;padding:5px 10px !important;font-size:11.5px !important;border-radius:20px !important}
+/* 템플릿: 6칸 동그라미 */
+.panel .themes{grid-template-columns:repeat(6,1fr);gap:4px}
+.panel .themes button{padding:6px 0 5px;border-color:transparent;font-size:10.5px;gap:3px}
+.panel .themes button i{width:28px;height:28px}
+.panel .themes button:hover{background:#f6f6fb}
+.panel .themes button.on{border-color:var(--p-accent)}
+/* 직접 색: 3칸 가로형 */
+.panel .cpick{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.panel .cpick label{flex-direction:row;justify-content:flex-start;gap:5px;padding:5px 5px;font-size:10.5px;letter-spacing:-.03em;border-width:1px;min-width:0;overflow:hidden}
+.panel .cpick input{width:20px;height:20px;flex:none}
+.panel .shapes{grid-template-columns:repeat(8,1fr);gap:4px}
+.panel .shapes button{border-radius:8px}
+.panel .shapes button i{width:18px;height:18px}
+.panel .toggles button{padding:5px 10px;font-size:12px}
+.panel .add input,.panel .add button{height:34px}
+.empty-st{text-align:center;padding:22px 10px 18px;color:#8a8daa;font-size:12.5px;line-height:1.6}
+.empty-st i{display:block;font-style:normal;font-size:30px;margin-bottom:8px;filter:grayscale(.3)}
+.empty-st b{color:var(--p-accent)}
+.dock{margin:auto -18px 0;padding:12px 18px 16px;background:linear-gradient(rgba(251,251,254,0),#fbfbfe 35%)}
+.grp.flash{animation:flash2 .9s ease}
+@keyframes flash2{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--p-accent) 35%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
 </style>
 <style>
 /* =========================================================
@@ -620,89 +689,86 @@ const btns = (arr, attr) => arr.map(([v,t]) => `<button class="btn" data-${attr}
    ========================================================= */
 $('#panel').innerHTML = `
   <div class="ph">
-    <h1>${CFG.title || '성향표 메이커'}</h1>
-    <p class="lead">글자는 <b>클릭해서 수정</b>, 글자를 <b>드래그하면 꾸미기 도구</b>가 떠요. 사진 칸은 <b>클릭하거나 파일을 끌어다 놓으면</b> 올라가요.</p>
+    <div class="pt"><h1>${CFG.title || '성향표 메이커'}</h1><button class="qhelp" id="qhelp" title="사용법">?</button></div>
+    <p class="lead" id="lead" hidden>글자는 <b>클릭해서 수정</b>, 드래그하면 <b>꾸미기 도구</b>가 떠요. 사진 칸은 <b>클릭하거나 파일을 끌어다 놓으면</b> 올라가요.</p>
+    <nav class="tabs" id="tabs">
+      <button data-tab="style"><i>🎨</i>꾸미기</button>
+      <button data-tab="header"><i>🖼️</i>헤더</button>
+      <button data-tab="content"><i>📝</i>내용</button>
+      <button data-tab="photo"><i>📷</i>사진<em id="photoDot" hidden></em></button>
+    </nav>
   </div>
 
-  <section class="grp" data-g="theme"><h4>템플릿 색</h4><div class="gb">
-    <div class="themes" id="themes"></div>
-  </div></section>
+  <div class="pane" data-pane="style">
+    <section class="grp" data-g="theme"><h4>템플릿 색</h4><div class="gb">
+      <div class="themes" id="themes"></div>
+    </div></section>
+    <section class="grp" data-g="color"><h4>색 직접 정하기 <button class="lnk" id="cReset">되돌리기</button></h4><div class="gb">
+      <div class="cpick" id="cpick"></div>
+      <p class="hint">동그라미를 눌러 원하는 색만 바꿔요. 템플릿을 바꾸면 초기화돼요.</p>
+    </div></section>
+    <section class="grp" data-g="shape"><h4>프로필 모양</h4><div class="gb"><div class="shapes" id="shapes"></div></div></section>
+    <section class="grp" data-g="deco"><h4>장식 켜고 끄기</h4><div class="gb">
+      <div class="toggles" id="decoT"></div>
+    </div></section>
+  </div>
 
-  <section class="grp" data-g="color"><h4>색 직접 정하기</h4><div class="gb">
-    <div class="cpick" id="cpick"></div>
-    <div class="row" style="margin-top:8px"><button class="btn" id="cReset">직접 정한 색 지우기</button></div>
-    <p class="hint">템플릿을 고른 뒤 원하는 색만 바꿔요. 다른 템플릿을 누르면 직접 정한 색은 지워져요.</p>
-  </div></section>
+  <div class="pane" data-pane="header">
+    <section class="grp" data-g="header"><h4>헤더 크기 · 사진</h4><div class="gb">
+      <label class="sl"><span>높이</span><input type="range" id="covH" min="200" max="460" step="2"><b id="covHv"></b></label>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="covUp">＋ 커버 사진</button>
+        <button class="btn" id="covDel">사진 지우기</button>
+      </div>
+      <div id="covCtl" class="sub-card">
+        <label class="sl"><span>상하</span><input type="range" id="covY" min="-100" max="100" step="1"><b id="covYv"></b></label>
+        <label class="sl"><span>좌우</span><input type="range" id="covX" min="-100" max="100" step="1"><b id="covXv"></b></label>
+        <label class="sl"><span>크기</span><input type="range" id="covZ" min="100" max="400" step="1"><b id="covZv"></b></label>
+        <p class="hint">카드에서 사진을 직접 끌거나 휠로 확대해도 돼요.</p>
+        <p class="sub">보정</p><div class="fltgrid" id="covFlt">${btns(FILTERS,'v')}</div>
+        <p class="sub">색 덮기</p><div class="fltgrid" id="covTint">${btns(TINTS,'v')}</div>
+      </div>
+    </div></section>
+    <section class="grp" data-g="pills"><h4>상단 배지</h4><div class="gb">
+      <div class="pills-ed" id="pillEd"></div>
+      <p class="hint" id="pillHint" style="margin:0 0 6px">⠿ 끌어서 순서 바꾸기 · 글씨를 다 지우면 배지도 사라져요</p>
+      <div class="add"><input id="pillIn" placeholder="새 배지 글씨" maxlength="16"><button id="pillAdd">추가</button></div>
+    </div></section>
+  </div>
 
-  <section class="grp" data-g="header"><h4>헤더</h4><div class="gb">
-    <label class="sl"><span>헤더 높이</span><input type="range" id="covH" min="200" max="460" step="2"><b id="covHv"></b></label>
-    <div class="row" style="margin-top:10px">
-      <button class="btn" id="covUp">커버 사진 넣기</button>
-      <button class="btn" id="covDel">사진 지우기</button>
-    </div>
-    <div id="covCtl">
-      <label class="sl"><span>상하</span><input type="range" id="covY" min="-100" max="100" step="1"><b id="covYv"></b></label>
-      <label class="sl"><span>좌우</span><input type="range" id="covX" min="-100" max="100" step="1"><b id="covXv"></b></label>
-      <label class="sl"><span>크기</span><input type="range" id="covZ" min="100" max="400" step="1"><b id="covZv"></b></label>
-      <p class="hint" style="margin-top:4px">헤더 사진을 직접 끌어서 옮기거나, 휠로 확대·축소할 수 있어요. 가장 작게 줄여도 칸은 꽉 차 있고, 가운데에 오면 중앙선이 떠요.</p>
-      <p class="sub">보정</p><div class="fltgrid" id="covFlt">${btns(FILTERS,'v')}</div>
-      <p class="sub">색 덮기</p><div class="fltgrid" id="covTint">${btns(TINTS,'v')}</div>
-    </div>
-    <p class="sub">상단 배지 <span style="font-weight:500">(카드에서 글씨를 다 지우면 배지도 사라져요)</span></p>
-    <div class="pills-ed" id="pillEd"></div>
-    <p class="hint" id="pillHint" style="margin:0 0 6px">⠿ 손잡이를 끌어서 순서를 바꿀 수 있어요.</p>
-    <div class="add"><input id="pillIn" placeholder="배지 글씨 입력 후 Enter" maxlength="16"><button id="pillAdd">추가</button></div>
-    <p class="sub">꾸미기 <span style="font-weight:500">(누르면 켜지고 꺼져요)</span></p>
-    <div class="toggles" id="decoT"></div>
-  </div></section>
+  <div class="pane" data-pane="content">
+    <p class="tip">글은 <b>카드에서 바로</b> 써요. Enter = 다음 줄, Shift+Enter = 줄 안에서 줄바꿈</p>
+    <section class="grp ln" data-g="now"><h4>NOW 버닝 중 <div class="stp"><button id="nowMinus" title="하나 빼기">−</button><b id="nowN"></b><button id="nowPlus" title="하나 더하기">+</button></div></h4></section>
+    <section class="grp ln" data-g="info"><h4>INFO <div class="stp"><button id="infoMinus" title="하나 빼기">−</button><b id="infoN"></b><button id="infoPlus" title="하나 더하기">+</button></div></h4></section>
+    <section class="grp" data-g="type"><h4>TYPE 태그 <small>누른 것만 카드에 들어가요</small></h4><div class="gb">
+      <div class="toggles" id="typeT"></div>
+      <div class="add"><input id="typeIn" placeholder="태그 직접 입력" maxlength="14"><button id="typeAdd">추가</button></div>
+    </div></section>
+    <section class="grp" data-g="ng"><h4>NG <div class="stp"><button id="ngMinus" title="하나 빼기">−</button><b id="ngN"></b><button id="ngPlus" title="하나 더하기">+</button></div></h4><div class="gb">
+      <div class="seg" id="ngCol">${btns([['1','1줄'],['2','2칸']],'v')}</div>
+    </div></section>
+    <section class="grp" data-g="care"><h4>배려리스트 <div class="stp"><button id="careMinus" title="하나 빼기">−</button><b id="careN"></b><button id="carePlus" title="하나 더하기">+</button></div></h4><div class="gb">
+      <div class="seg" id="careCol">${btns([['1','1줄'],['2','2칸']],'v')}</div>
+    </div></section>
+    <section class="grp" data-g="pair"><h4>페어 <div class="stp"><button id="pairMinus" title="하나 빼기">−</button><b id="pairN"></b><button id="pairPlus" title="하나 더하기">+</button></div></h4><div class="gb">
+      <div class="seg" id="pairMode">${btns([['duo','A × B 두 장'],['one','이미지 1장']],'v')}</div>
+      <p class="hint">카드의 페어 칸에 마우스를 올리면 ⠿로 순서 바꾸기, ✕로 지우기</p>
+    </div></section>
+  </div>
 
-  <section class="grp" data-g="shape"><h4>프로필 모양</h4><div class="gb"><div class="shapes" id="shapes"></div></div></section>
-
-  <section class="grp" data-g="photo"><h4>사진 조절 <span class="n" id="adjWho"></span></h4><div class="gb">
-    <p class="hint" id="adjHint" style="margin-top:0">프로필이나 페어 사진을 클릭하면 여기서 조절할 수 있어요.</p>
-    <div id="adjCtl" hidden>
-      <label class="sl"><span>상하</span><input type="range" id="adjY" min="-100" max="100" step="1"><b id="adjYv"></b></label>
-      <label class="sl"><span>좌우</span><input type="range" id="adjX" min="-100" max="100" step="1"><b id="adjXv"></b></label>
-      <label class="sl"><span>크기</span><input type="range" id="adjZ" min="100" max="400" step="1"><b id="adjZv"></b></label>
-      <p class="sub">보정</p><div class="fltgrid" id="adjFlt">${btns(FILTERS,'v')}</div>
-      <div class="row" style="margin-top:10px"><button class="btn" id="adjSwap">사진 바꾸기</button><button class="btn" id="adjReset">원래대로</button></div>
-      <div class="row" style="margin-top:6px"><button class="btn" id="adjDel">사진 지우기</button><button class="btn pri" id="adjDone">선택 끝</button></div>
-    </div>
-  </div></section>
-
-  <section class="grp" data-g="now"><h4>NOW 버닝 중 <span class="n" id="nowN"></span></h4><div class="gb">
-    <div class="row"><button class="btn" id="nowMinus">− 삭제</button><button class="btn" id="nowPlus">+ 추가</button></div>
-    <p class="hint">NOW 칸에서 Enter를 눌러도 하나 더 생겨요.</p>
-  </div></section>
-
-  <section class="grp" data-g="info"><h4>INFO 줄 <span class="n" id="infoN"></span></h4><div class="gb">
-    <div class="row"><button class="btn" id="infoMinus">− 줄 삭제</button><button class="btn" id="infoPlus">+ 줄 추가</button></div>
-    <p class="hint">Enter를 누르면 다음 줄이 생기고, Shift+Enter를 누르면 같은 줄 안에서 줄바꿈돼요.</p>
-  </div></section>
-
-  <section class="grp" data-g="type"><h4>TYPE 태그</h4><div class="gb">
-    <div class="toggles" id="typeT"></div>
-    <div class="add"><input id="typeIn" placeholder="직접 입력" maxlength="14"><button id="typeAdd">추가</button></div>
-    <p class="hint">카드의 태그를 누르면 색이 바뀌어요.</p>
-  </div></section>
-
-  <section class="grp" data-g="ng"><h4>NG 항목 <span class="n" id="ngN"></span></h4><div class="gb">
-    <div class="row seg" id="ngCol" style="margin-bottom:8px">${btns([['1','1줄로 쓰기'],['2','2칸으로 나누기']],'v')}</div>
-    <div class="row"><button class="btn" id="ngMinus">− 줄 삭제</button><button class="btn" id="ngPlus">+ 줄 추가</button></div>
-    <p class="hint">카드의 NG 칸에 바로 적어요. Enter를 누르면 다음 줄이 생기고, Shift+Enter는 같은 줄 안에서 줄바꿈이에요.</p>
-  </div></section>
-
-  <section class="grp" data-g="care"><h4>배려리스트 <span class="n" id="careN"></span></h4><div class="gb">
-    <div class="row seg" id="careCol" style="margin-bottom:8px">${btns([['1','1줄로 쓰기'],['2','2칸으로 나누기']],'v')}</div>
-    <div class="row"><button class="btn" id="careMinus">− 줄 삭제</button><button class="btn" id="carePlus">+ 줄 추가</button></div>
-    <p class="hint">카드의 배려리스트에 바로 적어요. Enter를 누르면 다음 줄이 생기고, Shift+Enter는 같은 줄 안에서 줄바꿈이에요.</p>
-  </div></section>
-
-  <section class="grp" data-g="pair"><h4>페어 <span class="n" id="pairN"></span></h4><div class="gb">
-    <div class="row seg" id="pairMode" style="margin-bottom:6px">${btns([['duo','A × B 나눠서'],['one','이미지 1장']],'v')}</div>
-    <div class="row"><button class="btn" id="pairMinus">− 줄이기</button><button class="btn" id="pairPlus">+ 늘리기</button></div>
-    <p class="hint">4개까지 한 줄, 5~6개는 3개씩 두 줄, 7~8개는 4개씩 두 줄, 그 뒤로는 4개씩 아래로 늘어나요. 개수 제한은 없어요. 카드에 마우스를 올리면 ✕로 원하는 페어만 지울 수 있어요.</p>
-  </div></section>
+  <div class="pane" data-pane="photo">
+    <section class="grp" data-g="photo"><h4>사진 조절 <span class="n" id="adjWho"></span></h4><div class="gb">
+      <div class="empty-st" id="adjHint"><i>📷</i><p>카드에서 <b>프로필</b>이나 <b>페어 사진</b>을<br>클릭하면 여기서 조절해요.</p></div>
+      <div id="adjCtl" hidden>
+        <label class="sl"><span>상하</span><input type="range" id="adjY" min="-100" max="100" step="1"><b id="adjYv"></b></label>
+        <label class="sl"><span>좌우</span><input type="range" id="adjX" min="-100" max="100" step="1"><b id="adjXv"></b></label>
+        <label class="sl"><span>크기</span><input type="range" id="adjZ" min="100" max="400" step="1"><b id="adjZv"></b></label>
+        <p class="sub">보정</p><div class="fltgrid" id="adjFlt">${btns(FILTERS,'v')}</div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="adjSwap">사진 바꾸기</button><button class="btn" id="adjReset">원래대로</button><button class="btn" id="adjDel">지우기</button></div>
+        <button class="btn pri wide" id="adjDone">✓ 조절 끝</button>
+      </div>
+    </div></section>
+  </div>
 
   <div class="dock">
     <button class="btn ic" id="undo" title="되돌리기 (Ctrl+Z)">↶</button>
@@ -808,20 +874,20 @@ card.addEventListener('input', save);
 /* =========================================================
    패널 접기 / 펴기
    ========================================================= */
-const UIKEY = CFG.key + '-ui';
-let closed = [];
-try { closed = JSON.parse(localStorage.getItem(UIKEY) || '[]'); } catch(e){}
-$$('#panel .grp').forEach(g => {
-  if (closed.includes(g.dataset.g)) g.classList.add('closed');
-  g.querySelector('h4').onclick = () => {
-    g.classList.toggle('closed');
-    closed = $$('#panel .grp.closed').map(x => x.dataset.g);
-    try { localStorage.setItem(UIKEY, JSON.stringify(closed)); } catch(e){}
-  };
-});
+const UIKEY = CFG.key + '-tab';
+const TAB_OF = { theme:'style', color:'style', shape:'style', deco:'style', header:'header', pills:'header', photo:'photo' };
+function setTab(t){
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('#panel .pane').forEach(p => p.hidden = p.dataset.pane !== t);
+  try { localStorage.setItem(UIKEY, t); } catch(e){}
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b){ setTab(b.dataset.tab); $('#panel').scrollTop = 0; } };
+$('#qhelp').onclick = () => { $('#lead').hidden = !$('#lead').hidden; $('#qhelp').classList.toggle('on', !$('#lead').hidden); };
+let tab0 = 'style'; try { tab0 = localStorage.getItem(UIKEY) || 'style'; } catch(e){}
+setTab(['style','header','content','photo'].includes(tab0) ? tab0 : 'style');
 function openGroup(name){
+  setTab(TAB_OF[name] || 'content');
   const g = $(`#panel .grp[data-g="${name}"]`); if (!g) return;
-  g.classList.remove('closed');
   g.scrollIntoView({ behavior:'smooth', block:'nearest' });
   g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash');
 }
@@ -957,7 +1023,7 @@ const showAdj = controls('adj', () => sel);
 function select(el){
   if (sel) sel.classList.remove('sel');
   sel = el;
-  $('#adjCtl').hidden = !el; $('#adjHint').hidden = !!el;
+  $('#adjCtl').hidden = !el; $('#adjHint').hidden = !!el; $('#photoDot').hidden = !el;
   $('#adjWho').textContent = !el ? '' : el.closest('.pf') ? '프로필' : '페어 No.' + String([...pairs.children].indexOf(el.closest('.pair')) + 1).padStart(2,'0');
   if (!el) return;
   el.classList.add('sel'); showAdj(); openGroup('photo');
@@ -965,7 +1031,7 @@ function select(el){
 $('#adjSwap').onclick = () => { if (sel) pick(sel); };
 $('#adjReset').onclick = () => { if (!sel) return; ['--z','--fx','--fy'].forEach(k => sel.style.removeProperty(k)); ['fit','flt'].forEach(k => delete sel.dataset[k]); showAdj(); save(); };
 $('#adjDel').onclick = () => { if (!sel) return; clearImg(sel); select(null); save(); };
-$('#adjDone').onclick = () => select(null);
+$('#adjDone').onclick = () => { select(null); setTab('content'); };
 
 /* 카드에서 사진 클릭 */
 let dragMoved = false;
