@@ -14,7 +14,8 @@
    편집 패널 + 공용 동작 스타일 (두 디자인이 같이 써요)
    PNG에는 패널이 찍히지 않아요
    ========================================================= */
-.wrap{display:grid;grid-template-columns:330px 1fr;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1fr 330px;min-height:100vh}
+.wrap>.panel{order:2;border-right:0;border-left:1.5px solid #e4e5f2}
 .viewer{padding:28px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
 .stage{width:max-content;transform-origin:top left;flex:none}
 
@@ -86,7 +87,7 @@
 /* 작은 화면 */
 @media (max-width:900px){
   .wrap{grid-template-columns:1fr}
-  .panel{position:static;height:auto;border-right:0;border-bottom:1.5px solid #e4e5f2}
+  .panel,.wrap>.panel{order:0;position:static;height:auto;border-left:0;border-right:0;border-bottom:1.5px solid #e4e5f2}
   .viewer{padding:16px}
 }
 
@@ -410,6 +411,12 @@ body{font-family:var(--ko);color:var(--text);-webkit-font-smoothing:antialiased;
 .pair .pn{font:700 16px var(--ko);color:#fff;letter-spacing:-.03em;margin-top:5px}
 .pair .pk{font:500 12.5px var(--ko);color:color-mix(in srgb,var(--pink) 45%,#fff);margin-top:2px;letter-spacing:-.02em}
 .del{top:12px;right:12px}
+.pair .mv{position:absolute;right:44px;top:12px;z-index:5;width:26px;height:26px;border-radius:50%;border:0;padding:0;
+  background:rgba(24,26,51,.75);color:#fff;font-size:14px;line-height:1;opacity:0;transition:opacity .15s;cursor:grab;touch-action:none;user-select:none}
+.pair:hover .mv{opacity:1}
+.pairs.sorting .pair{transition:transform .12s}
+.pair.dragging{opacity:.55;outline:2.5px dashed var(--accent);outline-offset:-2.5px}
+.pairs.sorting,.pairs.sorting *{cursor:grabbing !important}
 
 /* 짧은 글씨는 줄바꿈 없이 (PNG에서 글꼴 폭이 달라져도 안 깨지게) */
 .cover .bar span,.pill,.handle,.kind,.pair .ab,.foot .lb,.foot .r,.rh h2,.rh .ko,.rh .cnt,.hd h3,.hd .ko,.now .lbl b,.now .lbl span,#nowList li,.chip{white-space:nowrap}
@@ -1320,6 +1327,7 @@ window.addEventListener('scroll', e => { if (!fmt.contains(e.target)) { fmt.hidd
 function pairHTML(){
   return `<article class="pair">
     <button class="del" title="이 페어 삭제">✕</button>
+    <button class="mv no-png" title="끌어서 순서 바꾸기">⠿</button>
     <div class="pics">
       <div class="img empty a" data-label="A" data-up></div>
       <div class="img empty b" data-label="B" data-up></div>
@@ -1332,6 +1340,7 @@ function pairHTML(){
     </div></article>`;
 }
 function syncPairs(){
+  pairs.querySelectorAll('.pair').forEach(p => { if (!p.querySelector(':scope > .mv')) p.querySelector(':scope > .del').insertAdjacentHTML('afterend', '<button class="mv no-png" title="끌어서 순서 바꾸기">⠿</button>'); });
   const n = pairs.children.length;
   pairs.dataset.n = n;
   /* 4개까지 한 줄, 4의 배수면 4칸, 3의 배수면 3칸, 나머지는 4칸 (5개만 3칸) */
@@ -1349,6 +1358,28 @@ function setMode(m){
 $('#pairMode').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); };
 $('#pairPlus').onclick = () => { pairs.insertAdjacentHTML('beforeend', pairHTML()); syncPairs(); save(); };
 $('#pairMinus').onclick = () => { if (pairs.children.length > 1){ if (sel && pairs.lastElementChild.contains(sel)) select(null); pairs.lastElementChild.remove(); syncPairs(); save(); } };
+/* 페어 끌어서 순서 바꾸기 (⠿ 손잡이) */
+card.addEventListener('pointerdown', e => {
+  const h = e.target.closest('#pairs .mv'); if (!h) return;
+  e.preventDefault(); e.stopPropagation();
+  const item = h.closest('.pair'), start = [...pairs.children].indexOf(item);
+  item.classList.add('dragging'); pairs.classList.add('sorting');
+  const move = ev => {
+    const over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('#pairs .pair');
+    if (!over || over === item) return;
+    const r = over.getBoundingClientRect();
+    const after = [...pairs.children].indexOf(over) > [...pairs.children].indexOf(item);
+    /* 칸 가운데를 넘어가면 자리 바꾸기 */
+    const past = after ? (ev.clientX > r.left + r.width / 2 || ev.clientY > r.top + r.height * .75) : (ev.clientX < r.left + r.width / 2 || ev.clientY < r.top + r.height * .25);
+    if (past) over[after ? 'after' : 'before'](item);
+  };
+  const up = () => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+    item.classList.remove('dragging'); pairs.classList.remove('sorting');
+    if ([...pairs.children].indexOf(item) !== start){ syncPairs(); save(); }
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}, true);
 card.addEventListener('click', e => {
   if (e.target.classList.contains('del') && e.target.closest('#pairs') && pairs.children.length > 1){
     const p = e.target.closest('.pair'); if (sel && p.contains(sel)) select(null);
